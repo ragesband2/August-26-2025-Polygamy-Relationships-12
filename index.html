@@ -1,0 +1,227 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                filter: hue-rotate(360deg) saturate(150%);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.5);
+            }
+        }
+        
+        .voice-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .audio-player {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // VoiceButton Component
+        const VoiceButton = ({ text, audioSrc }) => {
+            const [isPlaying, setIsPlaying] = useState(false);
+            
+            const handleClick = () => {
+                const audio = new Audio(audioSrc);
+                audio.play();
+                setIsPlaying(true);
+                setTimeout(() => setIsPlaying(false), 2000);
+            };
+            
+            return (
+                <span 
+                    className={`voice-button ${isPlaying ? 'glow-animation' : ''}`}
+                    onClick={handleClick}
+                >
+                    {text}
+                </span>
+            );
+        };
+
+        // ImageWithAnimation Component
+        const ImageWithAnimation = ({ src, alt, audioSrc }) => {
+            const [isPlaying, setIsPlaying] = useState(false);
+            
+            const handleClick = () => {
+                const audio = new Audio(audioSrc);
+                audio.play();
+                setIsPlaying(true);
+                setTimeout(() => setIsPlaying(false), 2000);
+            };
+            
+            return (
+                <img 
+                    src={src} 
+                    alt={alt} 
+                    className={`cursor-pointer rounded-lg shadow-md transition-all duration-300 hover:shadow-xl ${isPlaying ? 'glow-animation' : ''}`}
+                    onClick={handleClick}
+                />
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-6xl">
+                    <header className="text-center mb-12">
+                        <h1 className="text-4xl font-bold text-gray-800 mb-4">Polygamy Relationships</h1>
+                        <p className="text-lg text-gray-600">
+                            Explore different perspectives on polygamous relationships through interactive voice narration.
+                        </p>
+                    </header>
+
+                    <section className="bg-white rounded-xl shadow-lg p-8 mb-8">
+                        <h2 className="text-2xl font-semibold text-green-600 mb-4">Green Flags: Successful Polygamy</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <p className="mb-4">
+                                    In successful polygamous relationships, partners understand and respect each other's boundaries. They communicate openly about expectations and desires. Each partner feels secure and valued within the relationship structure.
+                                </p>
+                                <p className="mb-4">
+                                    Trust is built over time as partners demonstrate commitment and loyalty to the group. There are clear agreements about how the relationship functions, including how time and resources are distributed among partners.
+                                </p>
+                                <p className="mb-4">
+                                    Partners support each other's personal growth while maintaining strong connections as a group. This creates a stable foundation where everyone can thrive individually and collectively.
+                                </p>
+                                <p className="mb-4">
+                                    Communication remains transparent, with regular check-ins to ensure everyone's needs are being met. Conflict resolution happens respectfully, focusing on understanding rather than winning arguments.
+                                </p>
+                            </div>
+                            <div className="flex justify-center items-center">
+                                <ImageWithAnimation 
+                                    src="https://picsum.photos/seed/polygamy-success/400/300.jpg" 
+                                    alt="Happy polygamous family enjoying together" 
+                                    audioSrc="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="bg-white rounded-xl shadow-lg p-8 mb-8">
+                        <h2 className="text-2xl font-semibold text-red-600 mb-4">Red Flags: Adultery and Betrayal</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="order-2 md:order-1">
+                                <p className="mb-4">
+                                    When partners engage in secret relationships outside the agreed structure, it breaks trust and causes emotional pain. Infidelity in any form damages the foundation of the relationship and creates instability.
+                                </p>
+                                <p className="mb-4">
+                                    Signs of trouble include secretive behavior, sudden changes in routine, unexplained absences, and decreased intimacy within the primary relationship. These behaviors indicate that someone may be prioritizing another connection over the group.
+                                </p>
+                                <p className="mb-4">
+                                    Addressing these issues requires honest communication and sometimes professional help. Moving forward often means making difficult decisions about the future of the relationship.
+                                </p>
+                                <p className="mb-4">
+                                    Healing takes time and effort from all parties involved. It's essential to acknowledge the hurt caused and work towards rebuilding trust if possible, or to recognize when it's healthiest to move on.
+                                </p>
+                            </div>
+                            <div className="order-1 md:order-2 flex justify-center items-center">
+                                <ImageWithAnimation 
+                                    src="https://picsum.photos/seed/adultery-warning/400/300.jpg" 
+                                    alt="Warning sign about relationship betrayal" 
+                                    audioSrc="https://www.soundjay.com/misc/sounds/alarm-clock-01.wav"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="bg-white rounded-xl shadow-lg p-8 mb-8">
+                        <h2 className="text-2xl font-semibold text-blue-600 mb-4">Concubinage vs Monogamy</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <p className="mb-4">
+                                    Concubinage historically referred to relationships where one partner had additional companions, often with less social status. Modern interpretations vary, but generally involve consensual arrangements beyond traditional marriage.
+                                </p>
+                                <p className="mb-4">
+                                    Traditional monogamy emphasizes exclusivity between two partners. While this works for many, some individuals find it restrictive and seek alternative relationship structures that better match their needs and values.
+                                </p>
+                                <p className="mb-4">
+                                    The key difference lies in the agreement and consent of all involved parties. Healthy non-traditional relationships require open communication, mutual respect, and clear boundaries established by everyone participating.
+                                </p>
+                                <p className="mb-4">
+                                    Understanding these differences helps individuals make informed choices about what kind of relationship structure aligns with their personal values and lifestyle preferences.
+                                </p>
+                            </div>
+                            <div className="flex justify-center items-center">
+                                <ImageWithAnimation 
+                                    src="https://picsum.photos/seed/concubinage-vs-monogamy/400/300.jpg" 
+                                    alt="Comparison between traditional and modern relationship models" 
+                                    audioSrc="https://www.soundjay.com/misc/sounds/click-02.wav"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="bg-white rounded-xl shadow-lg p-8 mb-8">
+                        <h2 className="text-2xl font-semibold text-purple-600 mb-4">Moving On From Past Relationships</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="order-2 md:order-1">
+                                <p className="mb-4">
+                                    Healing from past relationships, whether monogamous or otherwise, involves acknowledging the pain while focusing on personal growth. It's important to learn from experiences without letting them define future possibilities.
+                                </p>
+                                <p className="mb-4">
+                                    Moving on doesn't mean forgetting; it means integrating those experiences into your life story while creating space for new beginnings. This process allows individuals to enter new relationships with greater self-awareness and clarity.
+                                </p>
+                                <p className="mb-4">
+                                    Professional counseling or therapy can provide valuable tools for processing emotions and developing healthier relationship patterns. Support groups offer community and understanding from others who have walked similar paths.
+                                </p>
+                                <p className="mb-4">
+                                    Ultimately, moving forward with intention creates opportunities for more authentic and fulfilling connections, whatever form they may take.
+                                </p>
+                            </div>
+                            <div className="order-1 md:order-2 flex justify-center items-center">
+                                <ImageWithAnimation 
+                                    src="https://picsum.photos/seed/moving-on-healing/400/300.jpg" 
+                                    alt="Journey of healing and personal growth after relationship ending" 
+                                    audioSrc="https://www.soundjay.com/misc/sounds/bell-ringing-04.wav"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="text-center mt-12">
+                        <p className="text-gray-600">
+                            Remember: All relationship choices should be made with full consent, honesty, and respect for all involved parties.
+                        </p>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
